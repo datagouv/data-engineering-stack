@@ -1,4 +1,5 @@
-FROM apache/airflow:3.2.1-python3.12
+# slim: no bundled providers, so uv.lock of the DAGs describes the whole environment
+FROM apache/airflow:slim-3.2.1-python3.12
 
 USER root
 
