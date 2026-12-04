@@ -17,11 +17,10 @@ RUN apt-get install jq -y
 RUN apt-get install libmagic1 -y
 
 USER airflow
-# uv ships with the Airflow image, whose packages live in the virtualenv set
-# by VIRTUAL_ENV. Sync the locked dependencies of the DAGs into it. --locked
-# fails if uv.lock is out of date with pyproject.toml, and --inexact keeps the
-# image's packages that are not in the lock. AIRFLOW_VERSION is set
-# by the base image: fail the build if uv.lock has another Airflow version.
+# Install the locked dependencies of the DAGs into the image's virtualenv (--active).
+# --locked: fail if uv.lock is out of date with pyproject.toml.
+# --inexact: don't uninstall pip and uv, which the image has but uv.lock doesn't.
+# The last check fails the build if uv.lock has another Airflow version than the image.
 COPY dags/datagouvfr_data_pipelines/pyproject.toml dags/datagouvfr_data_pipelines/uv.lock ./
 RUN uv sync --locked --no-default-groups --no-install-project --inexact --active --no-cache \
  # fail on conflicting dependencies in the virtualenv
