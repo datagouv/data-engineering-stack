@@ -21,7 +21,7 @@ USER airflow
 # --locked: fail if uv.lock is out of date with pyproject.toml.
 # --inexact: don't uninstall pip and uv, which the image has but uv.lock doesn't.
 # The last check fails the build if uv.lock has another Airflow version than the image.
-COPY dags/datagouvfr_data_pipelines/pyproject.toml dags/datagouvfr_data_pipelines/uv.lock ./
+COPY dags/datagouv-dags/pyproject.toml dags/datagouv-dags/uv.lock ./
 RUN uv sync --locked --no-default-groups --no-install-project --inexact --active --no-cache \
  # fail on conflicting dependencies in the virtualenv
  && uv pip check \

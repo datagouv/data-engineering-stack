@@ -9,8 +9,8 @@ mkdir -p plugins
 
 # Clone the DAGs from data.gouv.fr before starting Airflow so they are
 # available when the containers come up. Pull if already present.
-DAGS_REPO_DIR="dags/datagouvfr_data_pipelines"
-DAGS_REPO_URL="git@github.com:datagouv/datagouvfr_data_pipelines.git"
+DAGS_REPO_DIR="dags/datagouv-dags"
+DAGS_REPO_URL="git@github.com:datagouv/datagouv-dags.git"
 
 if [ -d "$DAGS_REPO_DIR/.git" ]; then
   echo "DAGs repository already present, updating it..."
